@@ -80,7 +80,7 @@ def exhibit(n, era, title, quote, cite, context, stat, image, credit, alt, shows
 
       <section class="artifact" aria-label="The artifact">
         <figure>
-          <div class="crop">{img}</div>
+          <div class="crop{" narrow" if image and image.endswith(".jpg") else ""}">{img}</div>
           <figcaption>{credit}</figcaption>
         </figure>
       </section>
@@ -140,9 +140,9 @@ e1 = exhibit(
         "Many aspects are believed to be the actual motives behind the building of Techwood Homes. One of them was that nearby developers wished to clear the area of poverty and slum-like appearances, believing it would raise the price of commercial property they owned nearby. Racial segregation was another important factor; by clearing the slums, they would be able to properly segregate African American families from the whites. Moreover, many believed the conditions of Tanyard Bottom invited mass crime and disease. Thus, through its demolition, they would be able to &ldquo;force&rdquo; such conditions to the outskirts of the city.",
     ],
     ("604", "white families moved into Techwood Homes, after more than 1,600 families were pushed out of Tanyard Bottom.", "(Holliman)"),
-    None,
+    "e1-kitchen.png",
     "Photograph by Charles F. Palmer, Federal Administration Section for Public Works.",
-    "A 1930s promotional photograph of a modern Techwood Homes kitchen",
+    "A 1930s promotional photograph: a woman in a bright, modern Techwood Homes kitchen reaches into an upper cabinet, with a stove, sink and cabinets around her",
     ["This photograph was showcased in promotional material such as magazines throughout the city to promote Techwood Homes. The image focuses on the concept of the walk-in kitchen as a sign of modernism and hygiene. But more importantly, it aimed to highlight the &ldquo;newly found&rdquo; economic prosperity granted to those who previously lived in the slums."],
     ["In reality, however, many believe this was a cover-up for all the impoverished families who were displaced as a result of the project. Palmer once called the place a &ldquo;human garbage dump, a slum&rdquo;. Some believe he pushed for its demolition to increase the prices of his real estate nearby."],
     "If this was the promise, who decided when it had failed?",
@@ -167,9 +167,9 @@ e2 = exhibit(
         "Also considering the removal of racial segregation from Techwood Homes in the 1960s due to civil rights movements, it would seem as though the initial purpose of Techwood had been restored (Atlanta Housing). But that does not necessarily show the full picture. Funding cuts and revenue limits had essentially removed the incentive to keep Techwood Homes well maintained, so by the late 1980s it fell into complete despair (Atlanta History Center). Poverty, crime rates, and drugs completely filled the area, which was not the best look as the 1996 Atlanta Olympics were just around the corner&hellip;",
     ],
     ("25%", "of a tenant&rsquo;s income: the cap on public housing rent set by the 1969 Brooke Amendment.", "(Shared Humanity Project)"),
-    None,
+    "e2-peterson.jpg",
     "Photograph by David Tulis, Atlanta Journal-Constitution.",
-    "Techwood tenant Sylvia Peterson in a hallway covered in graffiti, with trash piled in the corner",
+    "A young woman, Techwood tenant Sylvia Peterson, looks up in a hallway with boarded-up doors, graffiti on the walls and trash on the floor",
     ["Sylvia Peterson, one of the tenants of Techwood Homes, stands outside her apartment looking at the graffiti sprayed all over the walls. In the corner of the hallway lies accumulating trash and debris, behind which is a closed-off door from a tenant who had moved out of the property."],
     ["Sylvia was one of the 10 women who sued the Atlanta Housing Authority (responsible for Techwood Homes) due to the conditions of the place, where a court eventually mandated that they be moved to another apartment."],
     "If Techwood was a problem, what did fixing it mean?",

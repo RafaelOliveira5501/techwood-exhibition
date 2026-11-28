@@ -230,3 +230,6 @@ h1, h2, h3 {
   .index .n { font-size: 32px; }
   .band, .story { padding: 48px 0; }
 }
+
+/* Small portrait photos stay at their real size instead of being stretched */
+.artifact .crop.narrow { max-width: 420px; }
