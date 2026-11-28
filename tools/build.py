@@ -168,7 +168,7 @@ e2 = exhibit(
     ],
     ("25%", "of a tenant&rsquo;s income: the cap on public housing rent set by the 1969 Brooke Amendment.", "(Shared Humanity Project)"),
     "e2-peterson.jpg",
-    "Photograph by David Tulis, Atlanta Journal-Constitution.",
+    "Photograph by David Tulis, <em>Atlanta Journal-Constitution</em>, 15 November 1993. Atlanta Journal-Constitution Photographs, Georgia State University Library (<a href=\"https://digitalcollections.library.gsu.edu/digital/collection/PlanATL/id/4406\">original record</a>).",
     "A young woman, Techwood tenant Sylvia Peterson, looks up in a hallway with boarded-up doors, graffiti on the walls and trash on the floor",
     ["Sylvia Peterson, one of the tenants of Techwood Homes, stands outside her apartment looking at the graffiti sprayed all over the walls. In the corner of the hallway lies accumulating trash and debris, behind which is a closed-off door from a tenant who had moved out of the property."],
     ["Sylvia was one of the 10 women who sued the Atlanta Housing Authority (responsible for Techwood Homes) due to the conditions of the place, where a court eventually mandated that they be moved to another apartment."],
@@ -315,7 +315,7 @@ outside = [
 ]
 media = [
     'Charles F. Palmer, photograph of a Techwood Homes kitchen, 1930s. Federal Administration Section for Public Works. (Exhibit 1)',
-    'David Tulis, photograph of Sylvia Peterson at Techwood Homes. <em>Atlanta Journal-Constitution</em>. (Exhibit 2)',
+    'Tulis, David. &ldquo;Atlanta Housing Authority Project, Techwood Homes Apartments, November 15, 1993.&rdquo; <em>Atlanta Journal-Constitution</em>, 1993. Planning Atlanta collection, Georgia State University Library, <a href="https://digitalcollections.library.gsu.edu/digital/collection/PlanATL/id/4406">digitalcollections.library.gsu.edu/digital/collection/PlanATL/id/4406</a>. (Exhibit 2)',
     'U.S. General Accounting Office, Figure I.1, &ldquo;Time Line for Centennial Place,&rdquo; 1998, p. 34. (Exhibit 3)',
 ]
 def lis(xs): return "\n".join(f"          <li>{x}</li>" for x in xs)

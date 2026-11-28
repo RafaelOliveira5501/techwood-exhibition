@@ -232,4 +232,4 @@ h1, h2, h3 {
 }
 
 /* Small portrait photos stay at their real size instead of being stretched */
-.artifact .crop.narrow { max-width: 420px; }
+.artifact .crop.narrow { max-width: 600px; }
