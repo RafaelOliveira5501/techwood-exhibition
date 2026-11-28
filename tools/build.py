@@ -78,6 +78,7 @@ def exhibit(n, era, title, quote, cite, context, stat, image, credit, alt, shows
         </blockquote>{note_html}
       </section>
 
+      <div class="reading{" portrait" if image and image.endswith(".jpg") else ""}">
       <section class="artifact" aria-label="The artifact">
         <figure>
           <div class="crop{" narrow" if image and image.endswith(".jpg") else ""}">{img}</div>
@@ -95,6 +96,7 @@ def exhibit(n, era, title, quote, cite, context, stat, image, credit, alt, shows
 {paras(leaves)}
         </div>
       </section>
+      </div>
 
       <section class="story" aria-labelledby="story">
         <div>

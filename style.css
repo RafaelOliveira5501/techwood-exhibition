@@ -233,3 +233,16 @@ h1, h2, h3 {
 
 /* Small portrait photos stay at their real size instead of being stretched */
 .artifact .crop.narrow { max-width: 600px; }
+
+/* Vertical photos: the reading sits to the right of the picture */
+.reading.portrait {
+  display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  gap: 56px; align-items: start; padding-bottom: 64px;
+}
+.reading.portrait .artifact .crop.narrow { max-width: none; }
+.reading.portrait .lens { grid-template-columns: 1fr; gap: 40px; padding: 24px 0 0; }
+@media (max-width: 900px) {
+  .reading.portrait { grid-template-columns: 1fr; gap: 0; padding-bottom: 0; }
+  .reading.portrait .artifact .crop.narrow { max-width: 520px; }
+  .reading.portrait .lens { padding: 40px 0 56px; }
+}
