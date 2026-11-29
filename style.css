@@ -246,3 +246,48 @@ h1, h2, h3 {
   .reading.portrait .artifact .crop.narrow { max-width: 520px; }
   .reading.portrait .lens { padding: 40px 0 56px; }
 }
+
+/* ---------- Image viewer (viewer.js) ---------- */
+html.viewer-open { overflow: hidden; }
+.viewer {
+  width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(14, 22, 38, 0.94);
+  color: #fff;
+}
+.viewer::backdrop { background: rgba(14, 22, 38, 0.94); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer-close {
+  align-self: flex-end;
+  margin: 16px 16px 0;
+  font: 600 16px/1 var(--sans);
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.viewer-close span { font-size: 22px; vertical-align: -2px; margin-right: 4px; }
+.viewer-close:hover, .viewer-close:focus-visible { background: #fff; color: var(--navy); outline: none; }
+.viewer-stage {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px 16px 32px;
+  cursor: zoom-out;
+}
+.viewer-stage img {
+  max-width: 100%; max-height: 100%;
+  width: auto; height: auto;
+  object-fit: contain;
+  background: var(--sheet);
+  cursor: default;
+}
+.viewer-hint { display: none; }
+.viewer.pan .viewer-stage { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; }
+.viewer.pan .viewer-stage img { max-width: none; max-height: none; height: min(320px, 60vh); }
+.viewer.pan .viewer-hint {
+  display: block; margin: 0 16px 24px;
+  font: 15px/1.4 var(--sans); color: rgba(255, 255, 255, 0.8);
+}
+.artifact .crop a { cursor: zoom-in; }
