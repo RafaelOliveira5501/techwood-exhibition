@@ -327,7 +327,6 @@ wc_body = f"""    <div class="page">
 
       <section class="cited-group" aria-labelledby="all">
         <h2 id="all">Sources</h2>
-        <p class="todo" style="margin-bottom:28px">To add: photos the team takes at Centennial Place, listed here in A to Z order as &ldquo;[Last name], [First name]. [Description of the photo]. 2026.&rdquo; Exhibit 4 sources also go here.</p>
         <ul class="cited">
 {lis(cited)}
         </ul>
