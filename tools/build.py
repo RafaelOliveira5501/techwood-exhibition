@@ -340,6 +340,7 @@ cited = [
     ("goldberg", f'Goldberg, J. Nathan. &ldquo;Techwood Before/After: Eat-In Kitchens and the Production of a New Deal Citizenry.&rdquo; <em>Atlanta Housing Interplay</em>, edited by Christina E. Crawford, 15 July 2022, {link("https://www.atlhousing.org/techwood-before-after")}.'),
     ("gustafson", 'Gustafson, Seth. &ldquo;Displacement and the Racial State in Olympic Atlanta, 1990-1996.&rdquo; <em>Southeastern Geographer</em>, vol. 53, no. 2, 2013, pp. 198-213, <a href="https://doi.org/10.1353/sgo.2013.0016">https://doi.org/10.1353/sgo.2013.0016</a>.'),
     ("hackett", 'Hackett, Horatio B. &ldquo;Address Delivered by Colonel Horatio B. Hackett, Assistant Administrator, Public Works Administration, at the Dedication for the PWA&rsquo;s Techwood Homes Slum Clearance.&rdquo; PWA Press Section, Federal Emergency Administration of Public Works, no. 2062, 1936, pp. 553-564.'),
+    ("help me code", '&ldquo;Help me code our Techwood Homes digital exhibition website from my design, and check its citations and quotes against the sources&rdquo; prompt. <em>Claude</em>, Opus 5.5 version, Anthropic, 30 Nov. 2026, <a href="https://claude.ai">claude.ai</a>.'),
     ("holliman", f'Holliman, Irene V. &ldquo;Techwood Homes.&rdquo; <em>New Georgia Encyclopedia</em>, 20 June 2008, {link("https://www.georgiaencyclopedia.org/articles/arts-culture/techwood-homes/")}.'),
     ("housing act of 1949", f'&ldquo;Housing Act of 1949.&rdquo; <em>CQ Almanac 1949</em>, 5th ed., Congressional Quarterly, 1950, {link("https://library.cqpress.com/cqalmanac/document.php?id=cqal49-1399761")}.'),
     ("nineteen sixty-nine brooke amendment", f'&ldquo;1969 Brooke Amendment.&rdquo; <em>The Shared Humanity Project</em>, {link("https://sharedhumanityproject.org/1979-1964/1969-brooke-amendment")}. {ACC}'),
@@ -367,6 +368,11 @@ wc_body = f"""    <div class="page">
         <ul class="cited">
 {lis(cited)}
         </ul>
+      </section>
+
+      <section class="cited-group" aria-labelledby="ai">
+        <h2 id="ai">Note on AI use</h2>
+        <p class="ai-note">Rafael Oliveira planned and designed this website. He used Claude, an AI tool by Anthropic, to help write the website&rsquo;s code (HTML and CSS) and to check our citations and quotes against the sources. The exhibit texts were written by the group.</p>
       </section>
     </div>"""
 wc = page("works-cited.html", f"Works Cited | {TITLE}", wc_body, f"Works cited for {TITLE}.")

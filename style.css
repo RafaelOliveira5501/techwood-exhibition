@@ -304,3 +304,5 @@ html.viewer-open { overflow: hidden; }
 @media (max-width: 760px) {
   .pair { grid-template-columns: 1fr; gap: 36px; }
 }
+
+.ai-note { font-size: 18px; line-height: 1.6; max-width: 40em; margin: 0; }
