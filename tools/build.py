@@ -163,7 +163,7 @@ e1 = exhibit(
     "A 1930s promotional photograph: a woman in a bright, modern Techwood Homes kitchen reaches into an upper cabinet, with a stove, sink and cabinets around her",
     ["This photograph was showcased in promotional material such as magazines throughout the city to promote Techwood Homes (Goldberg). The image focuses on the concept of the eat-in kitchen as a sign of modernism and hygiene. But more importantly, it aimed to highlight the \"newly found\" economic prosperity granted to those who previously lived in the slums."],
     ["In reality, however, many believe this was a cover-up for all the impoverished families who were displaced as a result of the project.", "Some believe he pushed for its demolition to increase the prices of his real estates nearby (Holliman)."],
-    "If this was the promise, who decided when it had failed?",
+    "If this was the promise, what happened next?",
     ("exhibit-2.html", "Exhibit 2: The Decline"),
     [
         'Goldberg, J. Nathan. <a href="https://www.atlhousing.org/techwood-before-after">&ldquo;Techwood Before/After: Eat-In Kitchens and the Production of a New Deal Citizenry&rdquo;</a>. <em>Atlanta Housing Interplay</em>, 2022.',
