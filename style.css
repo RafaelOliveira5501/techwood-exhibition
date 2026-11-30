@@ -291,3 +291,16 @@ html.viewer-open { overflow: hidden; }
   font: 15px/1.4 var(--sans); color: rgba(255, 255, 255, 0.8);
 }
 .artifact .crop a { cursor: zoom-in; }
+
+/* ---------- Before and after pair (Exhibit 4) ---------- */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.pair figure { margin: 0; }
+.pair-label {
+  font: 700 13px/1 var(--sans);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--navy); margin: 0 0 14px;
+}
+.pair-note { font-family: var(--sans); font-size: 15px; color: var(--gray); margin: 18px 0 0; }
+@media (max-width: 760px) {
+  .pair { grid-template-columns: 1fr; gap: 36px; }
+}

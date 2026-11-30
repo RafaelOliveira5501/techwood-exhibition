@@ -60,12 +60,30 @@ def paras(ps, indent="          "):
 
 def exhibit(n, era, title, quote, cite, context, stat, image, credit, alt, shows, leaves,
             question, nxt, sources, note=None):
-    if image:
+    pair = isinstance(image, list)
+    if pair:
+        figs = "\n".join(
+            f'''        <figure>
+          <p class="pair-label">{im["label"]}</p>
+          <div class="crop"><a href="images/{im["file"]}" title="Open the full-size image"><img src="images/{im["file"]}" alt="{html.escape(im["alt"])}"></a></div>
+          <figcaption>{im["credit"]}</figcaption>
+        </figure>''' for im in image)
+        artifact_html = f'''<div class="pair">
+{figs}
+        </div>
+        <p class="pair-note">Select either photo to see it full size.</p>'''
+    elif image:
         img = (f'<a href="images/{image}" title="Open the full-size image">'
                f'<img src="images/{image}" alt="{html.escape(alt)}"></a>')
         credit = credit + " Select the image to see it full size."
     else:
         img = f'<div class="missing" role="img" aria-label="{html.escape(alt)}">Image still to add: {html.escape(alt)}</div>'
+    if not pair:
+        artifact_html = f'''<figure>
+          <div class="crop{" narrow" if image and image.endswith(".jpg") else ""}">{img}</div>
+          <figcaption>{credit}</figcaption>
+        </figure>'''
+    portrait = (not pair) and bool(image) and image.endswith(".jpg")
     nxt_html = f'<p><a href="{nxt[0]}">Continue to {nxt[1]}</a></p>' if nxt else ""
     srcs = "\n".join(f"          <li>{s}</li>" for s in sources)
     note_html = f'\n        <p class="todo">{note}</p>' if note else ""
@@ -79,12 +97,9 @@ def exhibit(n, era, title, quote, cite, context, stat, image, credit, alt, shows
         </blockquote>{note_html}
       </section>
 
-      <div class="reading{" portrait" if image and image.endswith(".jpg") else ""}">
+      <div class="reading{" portrait" if portrait else ""}">
       <section class="artifact" aria-label="The artifact">
-        <figure>
-          <div class="crop{" narrow" if image and image.endswith(".jpg") else ""}">{img}</div>
-          <figcaption>{credit}</figcaption>
-        </figure>
+        {artifact_html}
       </section>
 
       <section class="lens" aria-label="Reading the image">
@@ -213,22 +228,37 @@ e3 = exhibit(
     ],
 )
 
-# ---------- Exhibit 4 (placeholder until Judson's text is in) ----------
+# ---------- Exhibit 4 (Judson) ----------
 e4 = exhibit(
     4, "1996 to today", "Centennial Place Today",
-    "Opening quote to add.",
-    "Speaker and source to add",
-    ["Exhibit 4 text goes here: about three short paragraphs on Centennial Place today, who lives there, and how much of it is affordable, with in-text citations."],
-    ("TBD", "Key number to add (for example, the share of Centennial Place units kept for public housing).", "(Source)"),
+    "&ldquo;[O]nly seventy-eight of the original Techwood Homes residents returned to live at the newly renovated site, which was renamed Centennial Place.&rdquo;",
+    "Irene V. Holliman, <em>New Georgia Encyclopedia</em> (Holliman)",
+    [
+        "By 1990, &ldquo;the conditions of Techwood had become miserable&rdquo; (Rogers). It was only a matter of time before it was demolished. That same year, it was announced that Atlanta would host the 1996 Olympics. City leaders worried about what visitors and athletes &ldquo;would think about the high crime and poverty at Techwood Homes&rdquo; (Holliman). This led to the decision to demolish the Techwood Homes buildings.",
+        "Where the older buildings stood is now Centennial Place. Centennial Place is a mixed-income housing complex, which is different from the older buildings, which were lower-income housing.",
+        "Building newer and more modern buildings to replace older, outdated buildings is not a bad thing. However, many of the residents of the original Techwood Homes were displaced and did not return to the new buildings. Centennial Place was built to paint a picture of Atlanta as a nice place to live, but it came at the cost of people losing their homes, because it was built to be mixed-income rather than low-income.",
+    ],
+    ("&lt;40%", "of Centennial Place&rsquo;s units were reserved for affordable housing.", "(Rogers)"),
+    [
+        {"file": "e4-before.jpg", "label": "Before: Techwood Homes",
+         "alt": "A black-and-white photo of Techwood Homes Building No. 19, a plain three-story brick apartment building with some boarded-up windows, with old cars parked on the street in front",
+         "credit": "Techwood Homes, Building No. 19, 562-568 Techwood Drive and 189-191 Merritts Avenue, view from the southeast, before demolition. Photograph by Jennifer Almand, Historic American Buildings Survey, HABS GA-2257-W, photo 5, Library of Congress (<a href=\"https://www.loc.gov/item/ga0804/\">original record</a>)."},
+        {"file": "e4-after.jpg", "label": "Today: Centennial Place",
+         "alt": "A color photo of a Centennial Place building today: red brick with white trim and a front porch, a brick sign reading Centennial Place, flower beds and two flags under a blue sky",
+         "credit": "Centennial Place today. Photograph by Kevin Bradley, via Google Maps."},
+    ],
     None,
-    "Photo credit to add. If it is our own photo, label it &ldquo;Photograph by [name], 2026.&rdquo;",
-    "A present-day photo of Centennial Place",
-    ["What the image wants viewers to see, about 50 words."],
-    ["Who or what is missing from the image, about 50 words, backed by a fact."],
-    "Next time you walk past Centennial Place, ask who is missing from the picture.",
+    None,
+    ["These photos show how this building has changed to look a lot nicer. The new buildings were built to show visitors to Atlanta during the Olympics that Atlanta is a modern city and a very nice place to live, different from the poor and outdated look of the original Techwood Homes buildings."],
+    ["What these images don&rsquo;t show is that most of the people living in the original Techwood Homes buildings did not return to the new buildings. &ldquo;Former residents of Techwood Homes were supposed to be given vouchers,&rdquo; but &ldquo;the majority of residents did not actually receive these vouchers or were not allowed back at all.&rdquo; This was because &ldquo;Centennial Place only reserved less than 40% of its units for affordable housing&rdquo; (Rogers). The photos don&rsquo;t show what it cost to replace Techwood Homes with Centennial Place."],
+    "Think about where you are living right now. What might it have cost to build it?",
     ("works-cited.html", "Works Cited"),
-    ["Sources to add."],
-    note="Placeholder: this page is waiting for the Exhibit 4 text from the Google Doc.",
+    [
+        'Almand, Jennifer. <a href="https://www.loc.gov/item/ga0804/">&ldquo;Techwood Homes, Building No. 19&rdquo;</a>. Historic American Buildings Survey, Library of Congress.',
+        'Bradley, Kevin. Photograph of Centennial Place. <em>Google Maps</em>.',
+        'Holliman, Irene V. <a href="https://www.georgiaencyclopedia.org/articles/arts-culture/techwood-homes/">&ldquo;Techwood Homes&rdquo;</a>. <em>New Georgia Encyclopedia</em>, 2008.',
+        'Rogers, Katelynn. <a href="https://sites.gsu.edu/historyofourstreets/2022/04/11/techwood-homes/">&ldquo;Techwood Homes&rdquo;</a>. <em>The Histories of Our Streets</em>, 2022.',
+    ],
 )
 
 # ---------- Home ----------
@@ -302,6 +332,8 @@ ACC = "Accessed 29 Nov. 2026."
 # (sort key, entry). MLA sorts by the first word, ignoring "The", and reads numbers as if spelled out.
 cited = [
     ("ah history", f'&ldquo;AH History.&rdquo; <em>Atlanta Housing</em>, {link("https://www.atlantahousing.org/about-us/ah-history/")}. {ACC}'),
+    ("almand", f'Almand, Jennifer, photographer. &ldquo;Techwood Homes, Building No. 19, 562-568 Techwood Drive &amp; 189-191 Merritts Avenue, Atlanta, Fulton County, GA.&rdquo; Historic American Buildings Survey, HABS GA-2257-W, photo 5. <em>Library of Congress</em>, {link("https://www.loc.gov/item/ga0804/")}.'),
+    ("bradley", 'Bradley, Kevin. Photograph of Centennial Place. <em>Google Maps</em>. Accessed 30 Nov. 2026.'),
     ("goldberg", f'Goldberg, J. Nathan. &ldquo;Techwood Before/After: Eat-In Kitchens and the Production of a New Deal Citizenry.&rdquo; <em>Atlanta Housing Interplay</em>, edited by Christina E. Crawford, 15 July 2022, {link("https://www.atlhousing.org/techwood-before-after")}.'),
     ("gustafson", 'Gustafson, Seth. &ldquo;Displacement and the Racial State in Olympic Atlanta, 1990-1996.&rdquo; <em>Southeastern Geographer</em>, vol. 53, no. 2, 2013, pp. 198-213, <a href="https://doi.org/10.1353/sgo.2013.0016">https://doi.org/10.1353/sgo.2013.0016</a>.'),
     ("holliman", f'Holliman, Irene V. &ldquo;Techwood Homes.&rdquo; <em>New Georgia Encyclopedia</em>, 20 June 2008, {link("https://www.georgiaencyclopedia.org/articles/arts-culture/techwood-homes/")}.'),
